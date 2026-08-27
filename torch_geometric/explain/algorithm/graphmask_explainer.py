@@ -59,19 +59,21 @@ class GraphMaskExplainer(ExplainerAlgorithm):
             (default: :obj:`100`)
         lr (float, optional): The learning rate to apply.
             (default: :obj:`0.01`)
-        penalty_scaling (int, optional): Scaling value of penalty term. Value
-            must lie between 0 and 10. (default: :obj:`5`)
+        penalty_scaling (float, optional): Scaling value of penalty term. Value
+            must lie between 0 and 10. (default: :obj:`5.0`)
         lambda_optimizer_lr (float, optional): The learning rate to optimize
             the Lagrange multiplier. (default: :obj:`1e-2`)
         init_lambda (float, optional): The Lagrange multiplier. Value must lie
             between :obj:`0` and `1`. (default: :obj:`0.55`)
         allowance (float, optional): A float value between :obj:`0` and
             :obj:`1` denotes tolerance level. (default: :obj:`0.03`)
+        allow_multiple_explanations (bool, optional): Not yet supported; must be
+            set to :obj:`False`. (default: :obj:`False`)
         log (bool, optional): If set to :obj:`False`, will not log any
             learning progress. (default: :obj:`True`)
         **kwargs (optional): Additional hyper-parameters to override default
             settings in
-            :attr:`~torch_geometric.nn.models.GraphMaskExplainer.coeffs`.
+            :attr:`~torch_geometric.explain.algorithm.GraphMaskExplainer.coeffs`.
     """
     coeffs = {
         'node_feat_size': 1.0,
@@ -85,10 +87,10 @@ class GraphMaskExplainer(ExplainerAlgorithm):
         num_layers: int,
         epochs: int = 100,
         lr: float = 0.01,
-        penalty_scaling: int = 5,
-        lambda_optimizer_lr: int = 1e-2,
-        init_lambda: int = 0.55,
-        allowance: int = 0.03,
+        penalty_scaling: float = 5.0,
+        lambda_optimizer_lr: float = 1e-2,
+        init_lambda: float = 0.55,
+        allowance: float = 0.03,
         allow_multiple_explanations: bool = False,
         log: bool = True,
         **kwargs,
@@ -97,6 +99,11 @@ class GraphMaskExplainer(ExplainerAlgorithm):
         assert 0 <= penalty_scaling <= 10
         assert 0 <= init_lambda <= 1
         assert 0 <= allowance <= 1
+
+        if allow_multiple_explanations:
+            raise NotImplementedError(
+                "'allow_multiple_explanations' is not yet supported by "
+                "'GraphMaskExplainer'")
 
         self.num_layers = num_layers
         self.init_lambda = init_lambda
