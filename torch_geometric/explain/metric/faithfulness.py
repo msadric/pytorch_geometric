@@ -37,7 +37,7 @@ def unfaithfulness(
             is for masking node features. (default: :obj:`None`)
     """
     if explainer.model_config.mode == ModelMode.regression:
-        raise ValueError("Fidelity not defined for 'regression' models")
+        raise ValueError("Unfaithfulness not defined for 'regression' models")
 
     if top_k is not None and explainer.node_mask_type == MaskType.object:
         raise ValueError("Cannot apply top-k feature selection based on a "

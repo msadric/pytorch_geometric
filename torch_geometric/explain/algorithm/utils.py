@@ -73,4 +73,3 @@ def clear_masks(model: torch.nn.Module):
             module._edge_mask = None
             module._loop_mask = None
             module._apply_sigmoid = True
-    return module

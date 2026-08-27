@@ -58,7 +58,7 @@ class GNNExplainer(ExplainerAlgorithm):
             (default: :obj:`0.01`)
         **kwargs (optional): Additional hyper-parameters to override default
             settings in
-            :attr:`~torch_geometric.explain.algorithm.GNNExplainer.coeffs`.
+            :attr:`~torch_geometric.explain.algorithm.GNNExplainer.default_coeffs`.
     """
 
     default_coeffs = {
