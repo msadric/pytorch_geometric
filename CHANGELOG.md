@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Fixed several minor issues in `torch_geometric.explain`: wrong error message in `unfaithfulness()` for regression models, incorrect `int` type hints in `GraphMaskExplainer.__init__`, broken docstring references in `GNNExplainer` and `GraphMaskExplainer`, a silently-ignored `allow_multiple_explanations` argument, and a stray return value in `clear_masks()`
 - Fixed `config_store` on Python 3.14, where `typing.Union`/`typing.Optional` annotations could no longer be remapped in-place via the now read-only `__args__` attribute
 
 ### Security
